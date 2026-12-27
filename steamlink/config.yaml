@@ -1,0 +1,27 @@
+name: "Steam Link"
+version: "1.0.0"
+slug: "steamlink"
+description: "Run Steam Link on the local HDMI display via Wayland/labwc (x86_64)"
+url: "https://github.com/toivosnare/haos-steamlink/tree/main/steamlink"
+arch:
+  - amd64
+startup: application
+boot: manual
+init: false
+host_network: true
+host_dbus: true
+audio: true
+video: true
+udev: true
+full_access: true
+apparmor: false
+options:
+  vt: 1
+  auto_restart: true
+  render_driver: opengles2
+  extra_args: ""
+schema:
+  vt: int(1,12)
+  auto_restart: bool
+  render_driver: list(opengles2|opengl|vulkan|software|auto)
+  extra_args: str?
